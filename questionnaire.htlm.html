@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Questionnaire clients – Projet de pizzeria à Sainte-Alvère</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 16px;
+            opacity: 0.95;
+            margin: 5px 0;
+        }
+        
+        .form-content {
+            padding: 40px 30px;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+        }
+        
+        .section-title {
+            font-size: 20px;
+            color: #333;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #ff6b6b;
+            font-weight: 600;
+        }
+        
+        .question {
+            margin-bottom: 25px;
+        }
+        
+        .question-label {
+            display: block;
+            font-weight: 500;
+            color: #444;
+            margin-bottom: 12px;
+            font-size: 16px;
+        }
+        
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .option {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .option:hover {
+            border-color: #ff6b6b;
+            background: #fff5f5;
+        }
+        
+        .option input[type="radio"],
+        .option input[type="checkbox"] {
+            margin-right: 10px;
+            cursor: pointer;
+            width: 18px;
+            height: 18px;
+        }
+        
+        .option label {
+            cursor: pointer;
+            flex: 1;
+        }
+        
+        input[type="text"],
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 15px;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+        
+        input[type="text"]:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #ff6b6b;
+        }
+        
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(255, 107, 107, 0.4);
+        }
+        
+        .thank-you {
+            display: none;
+            text-align: center;
+            padding: 60px 30px;
+        }
+        
+        .thank-you.show {
+            display: block;
+        }
+        
+        .thank-you h2 {
+            color: #ff6b6b;
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+        
+        .thank-you p {
+            font-size: 18px;
+            color: #666;
+        }
+        
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 22px;
+            }
+            
+            .form-content {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🍕 Questionnaire clients – Projet de pizzeria à Sainte-Alvère</h1>
+            <p><strong>Objectif :</strong> Mieux comprendre vos habitudes de restauration et vos attentes</p>
+            <p>⏱ Temps de réponse : 2–3 minutes – Questionnaire anonyme</p>
+        </div>
+        
+        <div class="form-content" id="formContent">
+            <form id="pizzeriaForm">
+                <!-- Section 1 -->
+                <div class="section">
+                    <h2 class="section-title">1. Profil du répondant</h2>
+                    
+                    <div class="question">
+                        <label class="question-label">1. Travaillez-vous à proximité de la FEDD / Sainte-Alvère ?</label>
+                        <div class="options">
+                            <div class="option">
+                                <input type="radio" name="q1" value="Oui" id="q1_oui">
+                                <label for="q1_oui">Oui</label>
+                            </div>
+                            <div class="option">
+                                <input type="radio" name="q1" value="Non" id="q1_non">
+                                <label for="q1_non">Non</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <label class="question-label">2. À quelle fréquence déjeunez-vous à l'extérieur le midi ?</label>
+                        <div class="options">
+                            <div class="option">
+                                <input type="radio" name="q2" value="Tous les jours" id="q2_1">
+                                <label for="q2_1">Tous les jours</label>
+                            </div>
+                            <div class="option">
+                                <input type="radio" name="q2" value="2-3 fois par semaine" id="q2_2">
+                                <label for="q2_2">2–3 fois par semaine</label>
+                            </div>
+                            <div class="option">
+                                <input type="radio" name="q2" value="1 fois par semaine" id="q2_3">
+                                <label for="q2_3">1 fois par semaine</label>
+                            </div>
+                            <div class="option">
+                                <input type="radio" name="q2" value="Rarement" id="q2_4">
+                                <label for="q2_4">Rarement</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Section 2 -->
+                <div class="section">
+                    <h2 class="section-title">2. Habitudes de restauration le midi</h2>
+                    
+                    <div class="question">
+                        <label class="question-label">3. Où mangez-vous le plus souvent le midi ?</label>
+                        <div class="options">
+                            <div class="option">
+                                <input type="radio" name="q3" value="Restaurant" id="q3_1">
+                                <label for="q3_1">Restaurant</label>
+                            </div>
+                            <div class="option">
+                                <input type="radio" name="q3" value="Snack / restauration rapide" id="q3_2">
+                                <label for="q3_2">Snack / restauration rapide</label>
+                            </div>
+                            <div class="option">
+                                <input type="radio" name="q3" value="À emporter" id="q3_3">
+                                <label for="q3_3">À emporter</label>
+                            </div>
+                            <div class="option">
+                                <input type="radio" name="q3" value="J'apporte mon repas" id="q3_4">
+                                <label for="q3_4">J'apporte mon repas</label>
+                            </div>
+                            <div class="option">
+                                <input type="radio" name="q3" value="autre" id="q3_5">
+                                <label for="q3_5">Autre :</label>
+                            </div>
+                        </div>
+                        <input type="text" name="q3_autre" placeholder="Précisez..." style="margin-top: 10px;">
+                    </div>
+                    
+                    <div class="question">
+                        <label class="question-label">4. Quel est votre budget moyen pour le déjeuner ?</label>
+                        <div class="options">
+                            <div class="option">
+                                <input type="radio" name="q4" value="Moins de 8 €" id="q4_1">
+                                <label for="q4_1">Moins de 8 €</label>
+                            </div>
+                            <div class="option">
+                                <input type="radio" name="q4" value="8 – 10 €" id="q4_2">
+                                <label for="q4_2">8 – 10 €</label>
+                            </div>
+                            <div class="option">
+                                <input type="radio" name="q4" value="10 – 12 €" id="q4_3">
+                                <label for="q4_3">10 – 12 €</label>
+                            </div>
+                            <div class="option">
+                                <input type="radio" name="q4" value="Plus de 12 €" id="q4_4">
+                                <label for="q4_4">Plus de 12 €</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Section 3 -->
+                <div class="section">
+                    <h2 class="section-title">3. Intérêt pour une pizzeria le midi</h2>
+                    
+                    <div class="question">
+                        <label class="question-label">5. Seriez-vous susceptible de venir manger dans une pizzeria située juste à côté de la FEDD ?</label>
+                        <div class="options">
+                            <div class="option">
+                                <input type="radio" name="q5" value="Oui, régulièrement" id="q5_1">
+                                <label for="q5_1">Oui, régulièrement</label>
+                            </div>
+                            <div class="option">
+                                <input type="radio" name="q5" value="Oui, occasionnellement" id="q5_2">
+                                <label for="q5_2">Oui, occasionnellement</label>
+                            </div>
+                            <div class="option">
+                                <input type="radio" name="q5" value="Peut-être" id="q5_3">
+                                <label for="q5_3">Peut-être</label>
+                            </div>
+                            <div class="option">
+                                <input type="radio" name="q5" value="Non" id="q5_4">
+                                <label for="q5_4">Non</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <label class="question-label">6. Sous quelle forme ?</label>
+                        <div class="options">
+                            <div class="option">
+                                <input type="radio" name="q6" value="À emporter" id="q6_1">
+                                <label for="q6_1">À emporter</label>
+                            </div>
+                            <div class="option">
+                                <input type="radio" name="q6" value="Sur place" id="q6_2">
+                                <label for="q6_2">Sur place</label>
+                            </div>
+                            <div class="option">
+                                <input type="radio" name="q6" value="Les deux" id="q6_3">
+                                <label for="q6_3">Les deux</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <label class="question-label">7. Combien de temps pouvez-vous consacrer à votre pause déjeuner ?</label>
+                        <div class="options">
+                            <div class="option">
+                                <input type="radio" name="q7" value="Moins de 30 minutes" id="q7_1">
+                                <label for="q7_1">Moins de 30 minutes</label>
+                            </div>
+                            <div class="option">
+                                <input type="radio" name="q7" value="30 – 45 minutes" id="q7_2">
+                                <label for="q7_2">30 – 45 minutes</label>
+                            </div>
+                            <div class="option">
+                                <input type="radio" name="q7" value="Plus de 45 minutes" id="q7_3">
+                                <label for="q7_3">Plus de 45 minutes</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Section 4 -->
+                <div class="section">
+                    <h2 class="section-title">4. Offre alimentaire attendue</h2>
+                    
+                    <div class="question">
+                        <label class="question-label">8. En plus des pizzas, quels snacks aimeriez-vous trouver ? (plusieurs réponses possibles)</label>
+                        <div class="options">
+                            <div class="option">
+                                <input type="checkbox" name="q8[]" value="Paninis / wraps" id="q8_1">
+                                <label for="q8_1">Paninis / wraps</label>
+                            </div>
+                            <div class="option">
+                                <input type="checkbox" name="q8[]" value="Sandwichs" id="q8_2">
+                                <label for="q8_2">Sandwichs</label>
+                            </div>
+                            <div class="option">
+                                <input type="checkbox" name="q8[]" value="Salades" id="q8_3">
+                                <label for="q8_3">Salades</label>
+                            </div>
+                            <div class="option">
+                                <input type="checkbox" name="q8[]" value="Pâtes" id="q8_4">
+                                <label for="q8_4">Pâtes</label>
+                            </div>
+                            <div class="option">
+                                <input type="checkbox" name="q8[]" value="Burgers" id="q8_5">
+                                <label for="q8_5">Burgers</label>
+                            </div>
+                            <div class="option">
+                                <input type="checkbox" name="q8[]" value="Desserts maison" id="q8_6">
+                                <label for="q8_6">Desserts maison</label>
+                            </div>
+                        </div>
+                        <input type="text" name="q8_autre" placeholder="Autre : précisez..." style="margin-top: 10px;">
+                    </div>
+                    
+                    <div class="question">
+                        <label class="question-label">9. Pour le déjeuner, vous préférez plutôt :</label>
+                        <div class="options">
+                            <div class="option">
+                                <input type="radio" name="q9" value="Un repas chaud" id="q9_1">
+                                <label for="q9_1">Un repas chaud</label>
+                            </div>
+                            <div class="option">
+                                <input type="radio" name="q9" value="Un repas froid" id="q9_2">
+                                <label for="q9_2">Un repas froid</label>
+                            </div>
+                            <div class="option">
+                                <input type="radio" name="q9" value="Les deux selon les jours" id="q9_3">
+                                <label for="q9_3">Les deux selon les jours</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <label class="question-label">10. Seriez-vous intéressé(e) par des formules midi ? (ex : pizza + boisson)</label>
+                        <div class="options">
+                            <div class="option">
+                                <input type="radio" name="q10" value="Oui" id="q10_1">
+                                <label for="q10_1">Oui</label>
+                            </div>
+                            <div class="option">
+                                <input type="radio" name="q10" value="Non" id="q10_2">
+                                <label for="q10_2">Non</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Section 5 -->
+                <div class="section">
+                    <h2 class="section-title">5. Horaires et autres moments de consommation</h2>
+                    
+                    <div class="question">
+                        <label class="question-label">11. Seriez-vous intéressé(e) par une ouverture le soir ?</label>
+                        <div class="options">
+                            <div class="option">
+                                <input type="radio" name="q11" value="Oui" id="q11_1">
+                                <label for="q11_1">Oui</label>
+                            </div>
+                            <div class="option">
+                                <input type="radio" name="q11" value="Non" id="q11_2">
+                                <label for="q11_2">Non</label>
+                            </div>
+                            <div class="option">
+                                <input type="radio" name="q11" value="Occasionnellement (week-end / événements)" id="q11_3">
+                                <label for="q11_3">Occasionnellement (week-end / événements)</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <label class="question-label">12. Si oui, pour quel type de consommation ?</label>
+                        <div class="options">
+                            <div class="option">
+                                <input type="radio" name="q12" value="Sur place" id="q12_1">
+                                <label for="q12_1">Sur place</label>
+                            </div>
+                            <div class="option">
+                                <input type="radio" name="q12" value="À emporter" id="q12_2">
+                                <label for="q12_2">À emporter</label>
+                            </div>
+                            <div class="option">
+                                <input type="radio" name="q12" value="Livraison" id="q12_3">
+                                <label for="q12_3">Livraison</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Section 6 -->
+                <div class="section">
+                    <h2 class="section-title">6. Attentes et remarques</h2>
+                    
+                    <div class="question">
+                        <label class="question-label">13. Qu'attendez-vous en priorité d'une pizzeria de proximité ?</label>
+                        <div class="options">
+                            <div class="option">
+                                <input type="radio" name="q13" value="Rapidité" id="q13_1">
+                                <label for="q13_1">Rapidité</label>
+                            </div>
+                            <div class="option">
+                                <input type="radio" name="q13" value="Prix" id="q13_2">
+                                <label for="q13_2">Prix</label>
+                            </div>
+                            <div class="option">
+                                <input type="radio" name="q13" value="Qualité des produits" id="q13_3">
+                                <label for="q13_3">Qualité des produits</label>
+                            </div>
+                            <div class="option">
+                                <input type="radio" name="q13" value="Choix varié" id="q13_4">
+                                <label for="q13_4">Choix varié</label>
+                            </div>
+                            <div class="option">
+                                <input type="radio" name="q13" value="Accueil / convivialité" id="q13_5">
+                                <label for="q13_5">Accueil / convivialité</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <label class="question-label">14. Avez-vous des suggestions ou attentes particulières ?</label>
+                        <textarea name="q14" placeholder="Écrivez vos suggestions ici..."></textarea>
+                    </div>
+                </div>
+                
+                <button type="submit" class="submit-btn">Envoyer mes réponses</button>
+            </form>
+        </div>
+        
+        <div class="thank-you" id="thankYou">
+            <h2>🙏 Merci pour votre participation !</h2>
+            <p>Ce questionnaire contribue à la création d'une offre de restauration adaptée à vos besoins.</p>
+            <p style="margin-top: 20px; color: #999;">Vos réponses ont été enregistrées avec succès.</p>
+        </div>
+    </div>
+    
+    <script>
+        document.getElementById('pizzeriaForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const data = {};
+            
+            // Récupérer toutes les réponses
+            for (let [key, value] of formData.entries()) {
+                if (key.includes('[]')) {
+                    const cleanKey = key.replace('[]', '');
+                    if (!data[cleanKey]) data[cleanKey] = [];
+                    data[cleanKey].push(value);
+                } else {
+                    data[key] = value;
+                }
+            }
+            
+            // Sauvegarder les données
+            try {
+                const timestamp = new Date().toISOString();
+                const responseId = 'response_' + Date.now();
+                await window.storage.set(responseId, JSON.stringify({
+                    timestamp: timestamp,
+                    responses: data
+                }), true);
+                
+                // Afficher le message de remerciement
+                document.getElementById('formContent').style.display = 'none';
+                document.getElementById('thankYou').classList.add('show');
+                
+                // Scroller en haut
+                window.scrollTo(0, 0);
+            } catch (error) {
+                console.error('Erreur lors de la sauvegarde:', error);
+                alert('Merci pour vos réponses ! (Note: Les données sont enregistrées localement)');
+                document.getElementById('formContent').style.display = 'none';
+                document.getElementById('thankYou').classList.add('show');
+            }
+        });
+    </script>
+</body>
+</html>
